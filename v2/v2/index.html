@@ -373,6 +373,8 @@ const CHAPTERS = [
     ],
     media: { title: 'Stillness', sub: 'Solo handpan · EP 2026', dur: 272, src: '' },
     cta: [ { label: 'Spotify', path: 'spotify' }, { label: 'Apple Music', path: 'apple', ghost: 1 }, { label: 'YouTube', path: 'youtube', ghost: 1 }, { label: 'Free sample pack', path: 'samples', ghost: 1 } ],
+    // 11: sağdaki çanak fotoğrafı kaldırıldı · 10: onun yerine biraz büyüdü · 9 ve 13: sağ kenardan içeri alındı
+    tweak: { 11: { hide: 1 }, 10: { scale: 1.22 }, 9: { dx: -6.5 }, 13: { dx: -7.5 } },
     photos: [
       'media/handpan-playing.jpg',
       'media/murmur-handpan.jpg',
@@ -602,19 +604,22 @@ function playerHTML(m, extraStyle = '') {
   </div>`;
 }
 
-function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media) {
+// tweak: { slotNo: { hide: 1, scale: 1.2, dx: -5 } } — tek tek kare ayarı (dx: ekran genişliğinin %'si, eksi = sola)
+function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) {
   const X = (x, w) => mirror ? 100 - x - w : x;
   const parts = [];
   let bottom = 0;
   tpl.items.forEach((it, i) => {
-    const x = X(it.x, it.w), h = it.w / it.r;
+    const tw = tweak[i] || {};
+    if (tw.hide) return;
+    const x0 = X(it.x, it.w), x = x0 + (tw.dx || 0), w = it.w * (tw.scale || 1), h = it.w / it.r;
     bottom = Math.max(bottom, it.y + h);
     // küçük kareler daha hızlı kayar (derinlik)
     const speed = (.24 - it.w / 100 * .38) * (i % 4 === 3 ? -.6 : 1);
     const mouse = Math.round(34 - it.w * .6);
     parts.push({ y: it.y, html: `
-      <figure class="item ph-item" data-speed="${speed.toFixed(3)}" data-mouse="${mouse}" data-w="${it.w}" data-r="${it.r}"
-        style="--x:${x}%;--y:${it.y}vw;--w:${it.w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x, it.w)}">
+      <figure class="item ph-item" data-speed="${speed.toFixed(3)}" data-mouse="${mouse}" data-w="${w}" data-r="${it.r}"
+        style="--x:${x}%;--y:${it.y}vw;--w:${w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x0, it.w)}">
         <div class="ph-box">${mediaHTML(photos[i] || '', i + tag.length, `${tag} ${pad(i + 1)}`, it.v)}</div>
       </figure>` });
   });
@@ -654,7 +659,7 @@ function ctaHTML(list) {
 }
 function chapterHTML(c, i, next, prefix = '') {
   const ct = CHAPTER_TEMPLATES[i % CHAPTER_TEMPLATES.length];
-  const f = fieldHTML(ct.t, ct.m, c.photos || [], c.id.slice(0, 3), c.quote, c.quoteBy, c.media);
+  const f = fieldHTML(ct.t, ct.m, c.photos || [], c.id.slice(0, 3), c.quote, c.quoteBy, c.media, c.tweak);
   const num = pad(i + 1);
   return `
   <section class="chapter" id="${c.id}">
