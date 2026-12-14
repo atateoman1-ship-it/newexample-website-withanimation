@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atakan Teoman — Composer, sound designer, handpan</title>
+<title>Atakan Teoman — Composer, sound designer, percussionist</title>
 <meta name="claude:search" content="A composer portfolio website prototype with a scattered photo collage, large serif headings and parallax motion. Sections for work, handpan, live, about and an index of projects, plus a separate album page in red. Archive-style musician site.">
 <meta name="description" content="Atakan Teoman is a composer and percussionist. Music for film and games, and solo handpan.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Atakan Teoman — Composer, sound designer, handpan">
+<meta property="og:title" content="Atakan Teoman — Composer, sound designer, percussionist">
 <meta property="og:description" content="Composer and percussionist. Film, games, handpan.">
 <meta property="og:image" content="https://atateoman1-ship-it.github.io/newexample-website-withanimation/media/portrait-handpan.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -152,9 +152,10 @@
     .tag-left,.tag-stack{padding-bottom:0}
     .lede{max-width:none;margin-top:24px}
     .field{height:auto;display:flex;flex-direction:column;padding:0 var(--edge);margin-top:40px}
-    .item{position:relative;left:auto;top:auto;width:var(--mw);margin-left:var(--ml);margin-top:-7vw}
+    .item{position:relative;left:auto;top:auto;width:var(--mw);margin-left:var(--ml);margin-top:14px;transform:none !important}
     .item:first-child{margin-top:0}
-    .quote,.player{width:auto;margin:40px 0;z-index:5}
+    .quote,.player{width:auto;margin:48px 0;z-index:5}
+    .ph-item:hover{scale:1}
     .field .player{position:relative !important;left:auto !important;top:auto !important;width:auto !important}
     .ch-end,footer{grid-template-columns:1fr;gap:34px}
     .prow{grid-template-columns:36px 1fr;gap:6px 14px}
@@ -314,16 +315,16 @@ const HERO = {
   media: { title: 'Almost Down', sub: 'Clarinet · Oboe · Bassoon · Flute', dur: 150, src: '',
            soundcloud: 'https://soundcloud.com/atakan-teoman-154880276/almost-down' },
   photos: [
-    'media/portrait-handpan.jpg',
-    'media/studio-session.jpg',
-    'media/nature-portrait.jpg',
-    'media/ref-02.jpg',
-    'media/forest-profile.jpg',
-    'media/recording-studio.jpg',
-    'media/ref-04.jpg',
-    'media/ref-05.jpg',
-    'media/ref-06.jpg'
-  ]   // 9 fotoğraf/video yolu · 4: en büyük kare
+      'media/portrait-handpan.jpg',
+      'media/studio-session.jpg',
+      'media/nature-portrait.jpg',
+      'media/ref-02.jpg',
+      'media/forest-profile.jpg',
+      'media/recording-studio.jpg',
+      'media/ref-04.jpg',
+      'media/ref-05.jpg',
+      'media/ref-06.jpg'
+    ]   // 9 fotoğraf/video yolu · 4: en büyük kare
 };
 const CHAPTERS = [
   {
@@ -372,6 +373,8 @@ const CHAPTERS = [
     ],
     media: { title: 'Stillness', sub: 'Solo handpan · EP 2026', dur: 272, src: '' },
     cta: [ { label: 'Spotify', path: 'spotify' }, { label: 'Apple Music', path: 'apple', ghost: 1 }, { label: 'YouTube', path: 'youtube', ghost: 1 }, { label: 'Free sample pack', path: 'samples', ghost: 1 } ],
+    // 11: sağdaki çanak fotoğrafı kaldırıldı · 10: onun yerine biraz büyüdü · 9 ve 13: sağ kenardan içeri alındı
+    tweak: { 11: { hide: 1 }, 10: { scale: 1.22 }, 9: { dx: -6.5 }, 13: { dx: -7.5 } },
     photos: [
       'media/handpan-playing.jpg',
       'media/murmur-handpan.jpg',
@@ -601,19 +604,22 @@ function playerHTML(m, extraStyle = '') {
   </div>`;
 }
 
-function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media) {
+// tweak: { slotNo: { hide: 1, scale: 1.2, dx: -5 } } — tek tek kare ayarı (dx: ekran genişliğinin %'si, eksi = sola)
+function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) {
   const X = (x, w) => mirror ? 100 - x - w : x;
   const parts = [];
   let bottom = 0;
   tpl.items.forEach((it, i) => {
-    const x = X(it.x, it.w), h = it.w / it.r;
+    const tw = tweak[i] || {};
+    if (tw.hide) return;
+    const x0 = X(it.x, it.w), x = x0 + (tw.dx || 0), w = it.w * (tw.scale || 1), h = it.w / it.r;
     bottom = Math.max(bottom, it.y + h);
     // küçük kareler daha hızlı kayar (derinlik)
     const speed = (.24 - it.w / 100 * .38) * (i % 4 === 3 ? -.6 : 1);
     const mouse = Math.round(34 - it.w * .6);
     parts.push({ y: it.y, html: `
-      <figure class="item ph-item" data-speed="${speed.toFixed(3)}" data-mouse="${mouse}" data-w="${it.w}" data-r="${it.r}"
-        style="--x:${x}%;--y:${it.y}vw;--w:${it.w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x, it.w)}">
+      <figure class="item ph-item" data-speed="${speed.toFixed(3)}" data-mouse="${mouse}" data-w="${w}" data-r="${it.r}"
+        style="--x:${x}%;--y:${it.y}vw;--w:${w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x0, it.w)}">
         <div class="ph-box">${mediaHTML(photos[i] || '', i + tag.length, `${tag} ${pad(i + 1)}`, it.v)}</div>
       </figure>` });
   });
@@ -653,7 +659,7 @@ function ctaHTML(list) {
 }
 function chapterHTML(c, i, next, prefix = '') {
   const ct = CHAPTER_TEMPLATES[i % CHAPTER_TEMPLATES.length];
-  const f = fieldHTML(ct.t, ct.m, c.photos || [], c.id.slice(0, 3), c.quote, c.quoteBy, c.media);
+  const f = fieldHTML(ct.t, ct.m, c.photos || [], c.id.slice(0, 3), c.quote, c.quoteBy, c.media, c.tweak);
   const num = pad(i + 1);
   return `
   <section class="chapter" id="${c.id}">
@@ -879,7 +885,8 @@ function updateMovers() {
     const top = m.top - sy;
     if (top > vh + 600 || top + m.h < -600) continue;
     const d = (top + m.h / 2) - vh / 2;
-    const sp = REDUCE ? 0 : (mobile ? m.speed * .35 : m.speed);
+    if (mobile) continue;   // telefonda fotoğraflar akışta durur, kaymaz
+    const sp = REDUCE ? 0 : m.speed;
     const ms = (TOUCH || REDUCE) ? 0 : m.mouse * mScale;
     const x = mx * ms, y = -d * sp + my * ms;
     if (Math.abs(x - m.x) < .05 && Math.abs(y - m.y) < .05) continue;
