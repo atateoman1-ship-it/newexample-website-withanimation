@@ -369,15 +369,16 @@ const HERO = {
   // Showreel: SoundCloud parçası. soundcloud alanına parçanın linkini yaz (örn. 'https://soundcloud.com/kullanici/almost-down')
   media: { title: 'Almost Down', sub: 'Clarinet · Oboe · Bassoon · Flute', dur: 150, src: '',
            soundcloud: 'https://soundcloud.com/atakan-teoman-154880276/almost-down' },
+  tweak: { 8: { dx: -45, dy: -4 } },   // silinenlerin boşluğu: son kare sola alındı
   photos: [
       'media/portrait-handpan.jpg',
       'media/studio-session.jpg',
       'media/nature-portrait.jpg',
-      'media/ref-02.jpg',
+      null,
       'media/forest-profile.jpg',
       'media/recording-studio.jpg',
-      'media/ref-04.jpg',
-      'media/ref-05.jpg',
+      null,
+      null,
       'media/ref-06.jpg'
     ]   // 9 fotoğraf/video yolu · 4: en büyük kare
 };
@@ -397,18 +398,19 @@ const CHAPTERS = [
     ],
     media: { title: 'Film & game reel', sub: 'Composition · Sound design', dur: 198, src: '' },
     cta: [ { label: 'Project enquiries', path: 'project' } ],
+    tweak: { 8: { dx: -5, dy: -50 }, 11: { dx: -16, dy: -26 } },   // silinenlerin boşluğu dengelendi
     photos: [
       'media/recording-studio.jpg',
       'media/galaxy-studios.jpg',
       'media/studio-session.jpg',
-      'media/ref-01.jpg',
+      null,
       'media/score-almost-dawn.jpg',
       'media/score-cover.jpg',
-      'media/ref-02.jpg',
-      'media/ref-03.jpg',
+      null,
+      null,
       'media/rehearsal-room.jpg',
-      'media/ref-04.jpg',
-      'media/ref-05.jpg',
+      null,
+      null,
       'media/ref-06.jpg'
     ],
   },
@@ -442,18 +444,18 @@ const CHAPTERS = [
       'media/handpan-playing.jpg',
       'media/murmur-handpan.jpg',
       'media/handpan-top.jpg',
-      'media/ref-03.jpg',
+      null,
       'media/forest-sound-bowls.jpg',
       'media/handpan-nature.jpg',
       'media/handpan-detail.jpg',
-      'media/ref-07.jpg',
+      null,
       'media/forest-motion.jpg',
       'media/solar-eclipse.jpg',
       'media/ref-10.jpg',
       'media/ref-11.jpg',
       'media/portrait-handpan.jpg',
       'media/forest-profile.jpg',
-      'media/ref-08.jpg'
+      null
     ],   // 15 yer · 3: bölümün en büyük karesi
   },
   {
@@ -475,15 +477,15 @@ const CHAPTERS = [
       'media/murmur-cover.jpg',
       'media/stillness-cover.jpg',
       'media/rehearsal-room.jpg',
-      'media/ref-01.jpg',
-      'media/ref-02.jpg',
-      'media/ref-03.jpg',
-      'media/ref-04.jpg',
-      'media/ref-05.jpg',
+      'media/red-fog.jpg',
+      null,
+      'media/red-butterflies.jpg',
+      null,
+      'media/red-hare.jpg',
       'media/ref-06.jpg',
-      'media/ref-07.jpg',
-      'media/ref-08.jpg',
-      'media/ref-09.jpg'
+      null,
+      'media/red-book.jpg',
+      'media/red-map.jpg'
     ],
   },
   {
@@ -501,22 +503,23 @@ const CHAPTERS = [
     ],
     media: { title: 'Early recording', sub: 'Percussion · Archive', dur: 154, src: '' },
     cta: [],
+    tweak: { 8: { dx: -49.4, dy: -3 }, 12: { dy: -20 } },   // silinenlerin boşluğu dengelendi
     photos: [
       'media/orchestra-rehearsal-wide.jpg',
       'media/orchestra-rehearsal.jpg',
       'media/orchestra-rehearsal-room.jpg',
       'media/nature-portrait.jpg',
       'media/forest-profile.jpg',
-      'media/ref-03.jpg',
-      'media/ref-04.jpg',
-      'media/ref-05.jpg',
+      null,
+      null,
+      null,
       'media/ref-06.jpg',
-      'media/ref-07.jpg',
-      'media/ref-08.jpg',
-      'media/ref-09.jpg',
+      null,
+      null,
+      null,
       'media/ref-10.jpg',
-      'media/ref-11.jpg',
-      'media/ref-01.jpg'
+      null,
+      null
     ],
   }
 ];
@@ -547,15 +550,15 @@ const ROOMS = {
       'media/murmur-cover.jpg',
       'media/stillness-cover.jpg',
       'media/handpan-detail.jpg',
-      'media/ref-01.jpg',
-      'media/ref-02.jpg',
-      'media/ref-03.jpg',
-      'media/ref-04.jpg',
-      'media/ref-05.jpg',
+      'media/red-hare.jpg',
+      null,
+      'media/red-map.jpg',
+      null,
+      'media/red-butterflies.jpg',
       'media/ref-06.jpg',
-      'media/ref-07.jpg',
-      'media/ref-08.jpg',
-      'media/ref-09.jpg'
+      null,
+      'media/red-fog.jpg',
+      'media/red-book.jpg'
     ]
   }
 };
@@ -645,6 +648,13 @@ function fitImg(img) {
   const k = clamp(Math.sqrt(r / slotR), .62, 1.35);
   fig.style.setProperty('--w', (w * k).toFixed(2) + '%');
   geoDirty = true;
+  // gerçek görsel karesinden uzunsa alan aşağı doğru büyür (altındaki içeriğe taşmaz)
+  requestAnimationFrame(() => {
+    const field = fig.closest('.field');
+    if (!field || innerWidth <= 820) return;
+    const need = (fig.offsetTop + fig.offsetHeight) / innerWidth * 100 + 4;
+    if (need > parseFloat(field.style.getPropertyValue('--fh'))) field.style.setProperty('--fh', need.toFixed(1) + 'vw');
+  });
 }
 
 // masaüstü konumundan mobil genişlik ve sola boşluk türet
@@ -667,22 +677,23 @@ function playerHTML(m, extraStyle = '') {
   </div>`;
 }
 
-// tweak: { slotNo: { hide: 1, scale: 1.2, dx: -5 } } — tek tek kare ayarı (dx: ekran genişliğinin %'si, eksi = sola)
+// tweak: { slotNo: { hide: 1, scale: 1.2, dx: -5, dy: 3 } } · photos'ta null olan kare boş bırakılır; — tek tek kare ayarı (dx: ekran genişliğinin %'si, eksi = sola)
 function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) {
   const X = (x, w) => mirror ? 100 - x - w : x;
   const parts = [];
   let bottom = 0;
   tpl.items.forEach((it, i) => {
     const tw = tweak[i] || {};
-    if (tw.hide) return;
+    if (tw.hide || photos[i] === null) return;   // null: bu kare kullanılmıyor
+    const y = it.y + (tw.dy || 0);
     const x0 = X(it.x, it.w), x = x0 + (tw.dx || 0), w = it.w * (tw.scale || 1), h = it.w / it.r;
-    bottom = Math.max(bottom, it.y + h);
+    bottom = Math.max(bottom, y + h);
     // küçük kareler daha hızlı kayar (derinlik)
     const speed = (.24 - it.w / 100 * .38) * (i % 4 === 3 ? -.6 : 1);
     const mouse = Math.round(34 - it.w * .6);
-    parts.push({ y: it.y, html: `
+    parts.push({ y, html: `
       <figure class="item ph-item" data-speed="${speed.toFixed(3)}" data-mouse="${mouse}" data-w="${w}" data-r="${it.r}"
-        style="--x:${x}%;--y:${it.y}vw;--w:${w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x0, it.w)}">
+        style="--x:${x}%;--y:${y}vw;--w:${w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x0, it.w)}">
         <div class="ph-box">${mediaHTML(photos[i] || '', i + tag.length, `${tag} ${pad(i + 1)}`, it.v)}</div>
       </figure>` });
   });
@@ -778,7 +789,7 @@ if (ROOM) {
   const liveLink = $('.nav a[href="./#live"]'); if (liveLink) liveLink.classList.add('on');
 } else {
   /* ---------- giriş ---------- */
-  const f = fieldHTML(HERO_TEMPLATE, false, HERO.photos, 'img', HERO.quote, HERO.quoteBy);
+  const f = fieldHTML(HERO_TEMPLATE, false, HERO.photos, 'img', HERO.quote, HERO.quoteBy, null, HERO.tweak);
   main.innerHTML = '';
   main.insertAdjacentHTML('beforeend', `
   <section class="hero" id="home">
