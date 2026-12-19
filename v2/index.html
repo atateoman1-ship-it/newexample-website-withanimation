@@ -379,7 +379,7 @@ const HERO = {
       'media/recording-studio.jpg',
       null,
       null,
-      'media/ref-06.jpg'
+      null
     ]   // 9 fotoğraf/video yolu · 4: en büyük kare
 };
 const CHAPTERS = [
@@ -411,7 +411,7 @@ const CHAPTERS = [
       'media/rehearsal-room.jpg',
       null,
       null,
-      'media/ref-06.jpg'
+      null
     ],
   },
   {
@@ -439,16 +439,16 @@ const CHAPTERS = [
              link: { href: 'https://music.apple.com/album/stillness/6820489989?i=6820490312', label: 'Full track on Apple Music' } },
     cta: [ { label: 'Spotify', path: 'spotify' }, { label: 'Apple Music', path: 'apple', ghost: 1 }, { label: 'YouTube', path: 'youtube', ghost: 1 }, { label: 'Free sample pack', path: 'samples', ghost: 1 } ],
     // 11: sağdaki çanak fotoğrafı kaldırıldı · 10: onun yerine biraz büyüdü · 9 ve 13: sağ kenardan içeri alındı
-    tweak: { 11: { hide: 1 }, 10: { scale: 1.22 }, 9: { dx: -6.5 }, 13: { dx: -7.5 } },
+    tweak: { 11: { hide: 1 }, 10: { scale: 1.22 }, 9: { dx: -6.5 }, 13: { dx: -7.5 }, 7: { dx: 2 } },
     photos: [
       'media/handpan-playing.jpg',
       'media/murmur-handpan.jpg',
       'media/handpan-top.jpg',
-      null,
+      'media/stillness-cover.jpg',
       'media/forest-sound-bowls.jpg',
       'media/handpan-nature.jpg',
       'media/handpan-detail.jpg',
-      null,
+      'media/murmur-cover.jpg',
       'media/forest-motion.jpg',
       'media/solar-eclipse.jpg',
       'media/ref-10.jpg',
@@ -473,16 +473,17 @@ const CHAPTERS = [
     ],
     media: { title: 'Red — preview', sub: 'Album in progress', dur: 200, src: '' },
     cta: [ { label: 'Booking', path: 'booking' }, { label: 'Press kit', path: 'presskit', ghost: 1 } ],
+    tweak: { 5: { scale: 1.6, mscale: 1.5, dx: -31, dy: -56 }, 7: { scale: 1.7, mscale: 1.6, dy: -16 }, 10: { scale: 2.0, mscale: 1.8, dy: -16 }, 11: { scale: 1.7, mscale: 1.5, dy: -16 } },   // kırmızı görseller büyütüldü
     photos: [
-      'media/murmur-cover.jpg',
-      'media/stillness-cover.jpg',
+      null,
+      null,
       'media/rehearsal-room.jpg',
       'media/red-fog.jpg',
       null,
       'media/red-butterflies.jpg',
       null,
       'media/red-hare.jpg',
-      'media/ref-06.jpg',
+      null,
       null,
       'media/red-book.jpg',
       'media/red-map.jpg'
@@ -503,7 +504,7 @@ const CHAPTERS = [
     ],
     media: { title: 'Early recording', sub: 'Percussion · Archive', dur: 154, src: '' },
     cta: [],
-    tweak: { 8: { dx: -49.4, dy: -3 }, 12: { dy: -20 } },   // silinenlerin boşluğu dengelendi
+    tweak: { 12: { dy: -34 } },   // silinenlerin boşluğu dengelendi
     photos: [
       'media/orchestra-rehearsal-wide.jpg',
       'media/orchestra-rehearsal.jpg',
@@ -513,7 +514,7 @@ const CHAPTERS = [
       null,
       null,
       null,
-      'media/ref-06.jpg',
+      null,
       null,
       null,
       null,
@@ -546,16 +547,17 @@ const ROOMS = {
     ],
     media: { title: 'Red — preview', sub: 'Album in progress', dur: 200, src: '' },
     cta: [ { label: 'Booking', path: 'booking' } ],
+    tweak: { 5: { scale: 1.6, mscale: 1.5, dx: 21, dy: -58 }, 7: { scale: 1.7, mscale: 1.6, dx: -8, dy: -16 }, 10: { scale: 2.0, mscale: 1.8, dy: -16 }, 11: { scale: 1.7, mscale: 1.5, dy: -16 } },   // kırmızı görseller büyütüldü
     photos: [
-      'media/murmur-cover.jpg',
-      'media/stillness-cover.jpg',
+      null,
+      null,
       'media/handpan-detail.jpg',
       'media/red-hare.jpg',
       null,
       'media/red-map.jpg',
       null,
       'media/red-butterflies.jpg',
-      'media/ref-06.jpg',
+      null,
       null,
       'media/red-fog.jpg',
       'media/red-book.jpg'
@@ -677,7 +679,7 @@ function playerHTML(m, extraStyle = '') {
   </div>`;
 }
 
-// tweak: { slotNo: { hide: 1, scale: 1.2, dx: -5, dy: 3 } } · photos'ta null olan kare boş bırakılır; — tek tek kare ayarı (dx: ekran genişliğinin %'si, eksi = sola)
+// tweak: { slotNo: { hide: 1, scale: 1.2, mscale: 1.4, dx: -5, dy: 3 } } (mscale: telefondaki büyütme) · photos'ta null olan kare boş bırakılır; — tek tek kare ayarı (dx: ekran genişliğinin %'si, eksi = sola)
 function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) {
   const X = (x, w) => mirror ? 100 - x - w : x;
   const parts = [];
@@ -693,7 +695,7 @@ function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) 
     const mouse = Math.round(34 - it.w * .6);
     parts.push({ y, html: `
       <figure class="item ph-item" data-speed="${speed.toFixed(3)}" data-mouse="${mouse}" data-w="${w}" data-r="${it.r}"
-        style="--x:${x}%;--y:${y}vw;--w:${w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x0, it.w)}">
+        style="--x:${x}%;--y:${y}vw;--w:${w}%;--r:${it.r};--z:${it.z || 1};${mobileVars(x0, it.w * (tw.mscale || 1))}">
         <div class="ph-box">${mediaHTML(photos[i] || '', i + tag.length, `${tag} ${pad(i + 1)}`, it.v)}</div>
       </figure>` });
   });
