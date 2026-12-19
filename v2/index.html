@@ -121,8 +121,9 @@
   .explore span{transition:transform .4s var(--ease)}
   .explore:hover span{transform:translate(3px,-3px)}
   .plist{border-top:1px solid var(--rule)}
-  .prow{display:grid;grid-template-columns:52px 1fr 1.1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-  .prow .n{font-size:10px;letter-spacing:.14em;color:var(--muted)}
+  .prow{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+  .plist.has-lead .prow{grid-template-columns:52px 1fr 1.1fr}
+  .prow .n{display:block}
   .prow h4{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
   .prow p{font-size:12px;color:var(--muted)}
   .ch-end .player{margin-top:3vw;max-width:460px}
@@ -135,6 +136,28 @@
   footer .big-s{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(34px, 4.8vw, 82px);line-height:.88}
   .foot-right p{max-width:520px;color:#4a4740}
   .foot-nav{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .cform{margin-top:30px;max-width:620px;padding-top:22px;border-top:1px solid var(--rule)}
+  .cform[hidden]{display:none}
+  .cform label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .cform input,.cform textarea,.cform select{display:block;width:100%;margin-top:6px;font:16px/1.4 var(--sans);color:var(--ink);background:transparent;
+    border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 0;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+  .cform select{cursor:pointer;padding-right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237f7a6f' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 4px center}
+  .cform textarea{resize:vertical;min-height:110px}
+  .cform input:focus,.cform textarea:focus,.cform select:focus{border-bottom-color:var(--ink)}
+  .cform .bad{border-bottom-color:#9b2c2c}
+  .cf-row{margin-bottom:18px}
+  .cf-row.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .cf-msg{margin-bottom:20px}
+  .cf-hp{position:absolute;left:-9999px;opacity:0}
+  .cf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+  .cform button.cta{cursor:pointer;background:none}
+  .cform button.cta:disabled{opacity:.5;cursor:default}
+  .cf-close{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .cf-close:hover{color:var(--ink)}
+  .cf-status{font-size:12px;color:var(--muted)}
+  .cf-status.ok{color:var(--ink)}
+  .cf-status.err{color:#9b2c2c}
+  @media (max-width:820px){ .cf-row.two{grid-template-columns:1fr;gap:18px} }
   .follow{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule)}
   .follow .foot-nav{margin-top:14px}
   .foot-nav a{transition:color .3s}
@@ -158,8 +181,9 @@
     .ph-item:hover{scale:1}
     .field .player{position:relative !important;left:auto !important;top:auto !important;width:auto !important}
     .ch-end,footer{grid-template-columns:1fr;gap:34px}
-    .prow{grid-template-columns:36px 1fr;gap:6px 14px}
-    .prow p{grid-column:2}
+    .prow{grid-template-columns:1fr;gap:6px 14px}
+    .plist.has-lead .prow{grid-template-columns:36px 1fr}
+    .plist.has-lead .prow p{grid-column:2}
     .foot-bottom{flex-direction:column}
   }
   @media (prefers-reduced-motion: reduce){
@@ -178,6 +202,10 @@
   .cta:hover{background:var(--ink);color:var(--paper)}
   .cta.ghost{border-color:var(--rule)}
   .cta.ghost:hover{border-color:var(--ink);background:none;color:var(--ink)}
+  .prow .mini{width:30px;height:30px;align-self:center}
+  .prow .mini svg{width:9px;height:9px}
+  .prow .mt{margin-left:10px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .prow.playing h4{color:var(--muted)}
   .prow .meta{display:block;margin-top:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .prow a h4{transition:color .3s}
   .prow a:hover h4{color:var(--muted)}
@@ -188,7 +216,7 @@
   .filters button{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 14px;border-left:1px solid var(--rule);color:var(--muted)}
   .filters button:first-child{border-left:0;padding-left:0}
   .filters button.on,.filters button:hover{color:var(--ink)}
-  .ilist .prow{grid-template-columns:52px 1fr 1fr 1.1fr}
+  .ilist .prow{grid-template-columns:1fr 1fr 1.1fr}
   .ilist .prow[hidden]{display:none}
 
   /* iletişim: üç yol */
@@ -214,8 +242,7 @@
     .nav a{border-left:0;padding:10px 0;font-size:11px}
     .hero .player{margin-top:32px}
     .index-wrap{padding:24px var(--edge) 0}
-    .ilist .prow{grid-template-columns:36px 1fr;gap:4px 14px}
-    .ilist .prow .cat,.ilist .prow p{grid-column:2}
+    .ilist .prow{grid-template-columns:1fr;gap:4px 14px}
     .paths{grid-template-columns:1fr}
   }
 </style>
@@ -255,11 +282,28 @@
     </div>
     <div class="cta-row">
       <a class="cta" data-path="newsletter" href="#">Join the mailing list</a>
+      <a class="cta ghost" data-path="email" href="#">Write a message</a>
     </div>
+    <form class="cform" id="cform" hidden novalidate>
+      <div class="cf-row">
+        <label>Topic<select name="topic" id="cfTopic"></select></label>
+      </div>
+      <div class="cf-row two">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="cf-msg">Message<textarea name="message" rows="5" required></textarea></label>
+      <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cf-foot">
+        <button class="cta" type="submit">Send <span>↗</span></button>
+        <button class="cf-close" type="button">Cancel</button>
+        <span class="cf-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
     <div class="follow">
       <span class="small">Listen &amp; follow</span>
       <div class="foot-nav">
-        <a data-path="spotify" href="#">Spotify ↗</a><a data-path="apple" href="#">Apple Music ↗</a><a data-path="soundcloud" href="#">SoundCloud ↗</a><a data-path="youtube" href="#">YouTube ↗</a><a data-path="instagram" href="#">Instagram ↗</a><a data-path="email" href="#">Email</a>
+        <a data-path="spotify" href="#">Spotify ↗</a><a data-path="apple" href="#">Apple Music ↗</a><a data-path="soundcloud" href="#">SoundCloud ↗</a><a data-path="youtube" href="#">YouTube ↗</a><a data-path="instagram" href="#">Instagram ↗</a>
       </div>
     </div>
     <p class="thanks">Thank you for listening.</p>
@@ -274,7 +318,8 @@
    İLETİŞİM — tek yerden düzenlenir
    ========================================================= */
 const CONTACT = {
-  email: '[email@domain.com]',
+  // İletişim formu: mesajlar Web3Forms üzerinden Gmail'e gelir; adres sitede hiçbir yerde yazmaz
+  formKey: '4ea131f3-56fc-4dd1-8485-7fe7b36a505c',
   youtube: 'https://www.youtube.com/@atakanteoman',
   spotify: 'https://open.spotify.com/artist/7wHkeTI7Cll0sw6J0LfhKc',
   apple: 'https://music.apple.com/artist/atakan-teoman/1686289552',
@@ -284,20 +329,30 @@ const CONTACT = {
   newsletter: '',   // e-posta listesi kayıt sayfası (boşsa e-posta ile kayıt)
   samples: ''       // ücretsiz sample paketi sayfası (boşsa e-posta ile talep)
 };
-const mail = subject => `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}`;
+// formdaki konular; '#form:<konu>' bağlantıları formu bu konu seçili olarak açar
+const TOPICS = {
+  project:    'Film & game project',
+  booking:    'Performance & booking',
+  lessons:    'Lessons & samples',
+  samples:    'Free sample pack',
+  presskit:   'Press kit request',
+  newsletter: 'Mailing list',
+  other:      'Other'
+};
+const form = k => '#form:' + k;
 const PATHS = {
-  project:    mail('Film / game project'),
-  booking:    mail('Performance / booking'),
-  lessons:    mail('Lessons / samples'),
-  newsletter: CONTACT.newsletter || mail('Mailing list'),
-  samples:    CONTACT.samples || mail('Free sample pack'),
-  presskit:   CONTACT.presskit || mail('Press kit request'),
+  project:    form('project'),
+  booking:    form('booking'),
+  lessons:    form('lessons'),
+  newsletter: CONTACT.newsletter || form('newsletter'),
+  samples:    CONTACT.samples || form('samples'),
+  presskit:   CONTACT.presskit || form('presskit'),
   youtube:    CONTACT.youtube,
   spotify:    CONTACT.spotify,
   apple:      CONTACT.apple,
   instagram:  CONTACT.instagram,
   soundcloud: CONTACT.soundcloud,
-  email:      `mailto:${CONTACT.email}`
+  email:      form('other')
 };
 const pathHref = c => c.path ? PATHS[c.path] : c.href;
 
@@ -365,13 +420,21 @@ const CHAPTERS = [
     quoteBy: 'Handpan',
     feature: { title: 'Stillness', text: 'EP, six original pieces for handpan. Released October 2026.', href: 'https://music.apple.com/tr/album/stillness-ep/6820489989' },
     projects: [
-      { t: 'Stillness — EP',  y: '2026', role: 'Original · 6 tracks', d: 'Includes Stillness, Jungle Bliss, At the Edge of the Trees and A Thistle in the Jungle.', href: 'https://music.apple.com/tr/album/stillness-ep/6820489989' },
-      { t: 'Murmur',          y: '2026', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/murmur-single/6819639398' },
-      { t: 'Solar Eclipse',   y: '2026', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/solar-eclipse-single/6805344820' },
-      { t: 'The Hidden',      y: '2023', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/the-hidden/1717401750' },
-      { t: 'Session recording',          y: '',       role: 'Service',              d: 'Handpan and percussion recorded for film, games and albums.', path: 'project' }
+      { t: 'Stillness — EP',  y: '2026', role: 'Original · 6 tracks', d: 'Includes Stillness, Jungle Bliss, At the Edge of the Trees and A Thistle in the Jungle.', href: 'https://music.apple.com/tr/album/stillness-ep/6820489989',
+        preview: { apple: 6820490312, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/85/76/b5857632-6cac-68c0-2230-057cdf50577d/mzaf_4176934234427620591.plus.aac.p.m4a' } },
+      { t: 'Murmur',          y: '2026', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/murmur-single/6819639398',
+        preview: { apple: 6819639407, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/0b/8f/6c0b8f86-85af-3560-3b1c-ae8169d4706d/mzaf_5950463502720850590.plus.aac.p.m4a' } },
+      { t: 'Solar Eclipse',   y: '2026', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/solar-eclipse-single/6805344820',
+        preview: { apple: 6805344823, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/7f/6a/5f7f6a07-d4bb-723b-8e17-97be87de9272/mzaf_12958506628095784779.plus.aac.p.m4a' } },
+      { t: 'The Hidden',      y: '2023', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/the-hidden/1717401750',
+        preview: { apple: 1717401755, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/68/bc/08/68bc0856-1b9a-f242-889c-a5e21ba8afeb/mzaf_2980223185437237997.plus.aac.p.m4a' } },
+      { t: 'Session recording',          y: '',       role: 'Service',              d: 'Handpan and percussion recorded for film, games and albums.', path: 'project',
+        preview: { src: '' } }   // ses dosyası hazır olunca src'ye yolunu yaz, örn. 'media/session-recording.mp3'
     ],
-    media: { title: 'Stillness', sub: 'Solo handpan · EP 2026', dur: 272, src: '' },
+    // Apple Music'in 30 sn'lik ön dinlemesi; apple: parça numarası (önizleme adresi değişirse oradan yenilenir)
+    media: { title: 'Stillness', sub: 'Solo handpan · 30-second preview', dur: 30, apple: 6820490312,
+             src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/85/76/b5857632-6cac-68c0-2230-057cdf50577d/mzaf_4176934234427620591.plus.aac.p.m4a',
+             link: { href: 'https://music.apple.com/album/stillness/6820489989?i=6820490312', label: 'Full track on Apple Music' } },
     cta: [ { label: 'Spotify', path: 'spotify' }, { label: 'Apple Music', path: 'apple', ghost: 1 }, { label: 'YouTube', path: 'youtube', ghost: 1 }, { label: 'Free sample pack', path: 'samples', ghost: 1 } ],
     // 11: sağdaki çanak fotoğrafı kaldırıldı · 10: onun yerine biraz büyüdü · 9 ve 13: sağ kenardan içeri alındı
     tweak: { 11: { hide: 1 }, 10: { scale: 1.22 }, 9: { dx: -6.5 }, 13: { dx: -7.5 } },
@@ -595,12 +658,12 @@ function playerHTML(m, extraStyle = '') {
   const sc = m.soundcloud ? `<iframe class="sc-frame" title="${m.title} on SoundCloud" allow="autoplay" aria-hidden="true" tabindex="-1"
       src="https://w.soundcloud.com/player/?${new URLSearchParams({ url: m.soundcloud, auto_play: 'false', visual: 'false', show_teaser: 'false' })}"></iframe>
     <a class="sc-link" href="${m.soundcloud}" target="_blank" rel="noopener">SoundCloud <span>↗</span></a>` : '';
-  return `<div class="player reveal" data-dur="${m.dur}" data-src="${m.src || ''}" ${m.soundcloud ? 'data-sc' : ''} ${extraStyle}>
-    <span class="small">Listen</span>
+  const link = m.link ? `<a class="sc-link" href="${m.link.href}" target="_blank" rel="noopener">${m.link.label} <span>↗</span></a>` : '';
+  return `<div class="player reveal" data-dur="${m.dur}" data-src="${m.src || ''}" data-apple="${m.apple || ''}" ${m.soundcloud ? 'data-sc' : ''} ${extraStyle}>
     <h3>${m.title}</h3>
     <p class="sub">${m.sub}</p>
     <div class="wave-row"><button class="play" aria-label="Play">${playIcon}</button><div class="wave"></div></div>
-    <span class="time">00:00 / 00:00</span>${sc}
+    <span class="time">00:00 / 00:00</span>${sc}${link}
   </div>`;
 }
 
@@ -643,13 +706,18 @@ function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) 
 /* ---------- build page ---------- */
 const main = $('#main');
 
-function rowHTML(p, n, extra = '') {
+function rowHTML(p, lead, extra = '') {
   const href = pathHref(p);
   const meta = [p.y, p.role].filter(Boolean).join(' · ');
   const ext = href && /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
   const title = href ? `<a href="${href}"${ext}><h4>${p.t}</h4></a>` : `<h4>${p.t}</h4>`;
-  return `<div class="prow reveal" ${extra}>
-            <span class="n">${n}</span><div>${title}${meta ? `<span class="meta">${meta}</span>` : ''}</div><p>${p.d}</p>
+  // ön dinlemesi olan satırda numaranın yerine küçük bir play butonu
+  const btn = p.preview
+    ? `<button class="mini play" data-src="${p.preview.src || ''}" data-apple="${p.preview.apple || ''}" aria-label="Play a preview of ${p.t}">${playIcon}</button>`
+    : (lead ? '<span class="n" aria-hidden="true"></span>' : '');
+  const mt = p.preview ? '<span class="mt"></span>' : '';
+  return `<div class="prow reveal${p.preview ? ' has-preview' : ''}" ${extra}>
+            ${btn}<div>${title}${meta ? `<span class="meta">${meta}${mt}</span>` : ''}</div><p>${p.d}</p>
           </div>`;
 }
 function ctaHTML(list) {
@@ -660,7 +728,6 @@ function ctaHTML(list) {
 function chapterHTML(c, i, next, prefix = '') {
   const ct = CHAPTER_TEMPLATES[i % CHAPTER_TEMPLATES.length];
   const f = fieldHTML(ct.t, ct.m, c.photos || [], c.id.slice(0, 3), c.quote, c.quoteBy, c.media, c.tweak);
-  const num = pad(i + 1);
   return `
   <section class="chapter" id="${c.id}">
     <div class="intro">
@@ -683,8 +750,8 @@ function chapterHTML(c, i, next, prefix = '') {
         ${ctaHTML(c.cta)}
       </div>
       <div>
-        <div class="plist">
-          ${c.projects.map((p, k) => rowHTML(p, `${num}.${k + 1}`, `style="--i:${k}"`)).join('')}
+        <div class="plist${c.projects.some(p => p.preview) ? ' has-lead' : ''}">
+          ${c.projects.map((p, k) => rowHTML(p, c.projects.some(q => q.preview), `style="--i:${k}"`)).join('')}
         </div>
         ${f.playerPlaced ? '' : playerHTML(c.media)}
       </div>
@@ -760,7 +827,7 @@ if (ROOM) {
           const ext = href && /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
           const title = href ? `<a href="${href}"${ext}><h4>${r.p.t}</h4></a>` : `<h4>${r.p.t}</h4>`;
           return `<div class="prow reveal" data-cat="${r.cat}">
-            <span class="n">${pad(k + 1)}</span>${title}
+            ${title}
             <span class="cat small">${r.label}${r.p.y ? ' · ' + r.p.y : ''}${r.p.role ? ' · ' + r.p.role : ''}</span>
             <p>${r.p.d}</p>
           </div>`; }).join('')}
@@ -780,6 +847,47 @@ $$('[data-path]').forEach(a => {
   if (/^https?:/.test(a.href)) { a.target = '_blank'; a.rel = 'noopener'; }
 });
 
+/* ---------- iletişim formu ---------- */
+{
+  const f = $('#cform'), sel = $('#cfTopic'), status = $('.cf-status', f), btn = $('button[type=submit]', f);
+  sel.innerHTML = Object.entries(TOPICS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  const open = topic => {
+    if (TOPICS[topic]) sel.value = topic;
+    f.hidden = false; status.textContent = ''; status.className = 'cf-status';
+    f.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => $('input[name=name]', f).focus({ preventScroll: true }), REDUCE ? 0 : 600);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#form:"]');
+    if (!a) return;
+    e.preventDefault(); open(a.getAttribute('href').slice(6));
+  });
+  $('.cf-close', f).addEventListener('click', () => { f.hidden = true; });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fields = ['name', 'email', 'message'].map(n => f.elements[n]);
+    let ok = true;
+    fields.forEach(el => { const bad = !el.value.trim() || (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())); el.classList.toggle('bad', bad); if (bad) ok = false; });
+    if (!ok) { status.textContent = 'Please fill in your name, a valid email and a message.'; status.className = 'cf-status err'; return; }
+    if (f.elements.botcheck.checked) return;
+    btn.disabled = true; status.textContent = 'Sending…'; status.className = 'cf-status';
+    const topic = TOPICS[sel.value] || 'Other';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: CONTACT.formKey, subject: `Website — ${topic}`, from_name: 'atakanteoman website',
+          topic, name: f.elements.name.value.trim(), email: f.elements.email.value.trim(), message: f.elements.message.value.trim() })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || d.success === false) throw new Error(d.message || r.status);
+      f.reset(); sel.value = Object.keys(TOPICS).find(k => TOPICS[k] === topic) || 'other';
+      status.textContent = 'Thank you, your message has been sent.'; status.className = 'cf-status ok';
+    } catch (err) {
+      status.textContent = 'Sorry, the message could not be sent. Please try again in a moment.'; status.className = 'cf-status err';
+    } finally { btn.disabled = false; }
+  });
+}
+
 /* ---------- mobil menü ---------- */
 $('#menuBtn').addEventListener('click', () => {
   const open = $('#nav').classList.toggle('open');
@@ -790,13 +898,58 @@ $$('#nav a').forEach(a => a.addEventListener('click', () => {
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); $('#menuBtn').textContent = 'Menu';
 }));
 
+/* ---------- satır ön dinlemeleri (Apple Music, 30 sn) ---------- */
+var mini = { audio: null, btn: null };
+function stopMini() {
+  if (!mini.audio || !mini.btn) return;
+  mini.audio.pause(); mini.btn.innerHTML = playIcon; mini.btn.setAttribute('aria-label', mini.btn.getAttribute('aria-label').replace('Pause', 'Play'));
+  const row = mini.btn.closest('.prow'); row.classList.remove('playing'); const mt = $('.mt', row); if (mt) mt.textContent = ''; mini.btn = null;
+}
+{
+  const a = mini.audio = new Audio(); a.preload = 'none';
+  const tEl = () => mini.btn && $('.mt', mini.btn.closest('.prow'));
+  const fmtS = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+  a.addEventListener('timeupdate', () => { const el = tEl(); if (el) el.textContent = `· ${fmtS(a.currentTime)} / ${fmtS(isFinite(a.duration) ? a.duration : 30)}`; });
+  a.addEventListener('ended', () => { const el = tEl(); stopMini(); if (el) el.textContent = ''; });
+  a.addEventListener('error', () => {   // önizleme adresi değiştiyse Apple'dan yenisini al
+    const b = mini.btn; if (!b || b.dataset.retried || !b.dataset.apple) return; b.dataset.retried = 1;
+    window.itunesMini = d => { const r = (d.results || [])[0]; if (r && r.previewUrl && mini.btn === b) { b.dataset.src = r.previewUrl; a.src = r.previewUrl; a.play().catch(() => {}); } };
+    const sc = document.createElement('script'); sc.src = `https://itunes.apple.com/lookup?id=${b.dataset.apple}&callback=itunesMini`; document.head.appendChild(sc);
+  });
+  $$('.prow .mini').forEach(b => b.addEventListener('click', () => {
+    if (!b.dataset.src) {   // ses henüz eklenmedi
+      const mt = $('.mt', b.closest('.prow')); if (mt) { mt.textContent = '· audio coming soon'; clearTimeout(b._t); b._t = setTimeout(() => mt.textContent = '', 2500); }
+      return;
+    }
+    if (mini.btn === b) { stopMini(); return; }
+    stopMini();
+    players.forEach(o => { if (o.playing || o.want) { o.playing = false; o.want = false; o.audio && o.audio.pause(); o.sc && o.ready && o.sc.pause(); draw(o); } });
+    $$('.prow .mt').forEach(el => el.textContent = '');
+    mini.btn = b; b.innerHTML = pauseIcon; b.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play', 'Pause'));
+    b.closest('.prow').classList.add('playing');
+    if (a.src !== b.dataset.src) a.src = b.dataset.src;
+    a.currentTime = 0; a.play().catch(() => stopMini());
+  }));
+}
+
 /* ---------- players ---------- */
 const fmt = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
 const players = $$('.player').map((el, pi) => {
   const p = { el, playing: false, t: 0, dur: +el.dataset.dur, last: 0, audio: null, bars: [] };
   if (el.dataset.src) {
     p.audio = new Audio(el.dataset.src);
-    p.audio.addEventListener('loadedmetadata', () => { p.dur = p.audio.duration; draw(p); });
+    p.audio.preload = 'metadata';
+    p.audio.addEventListener('loadedmetadata', () => { if (isFinite(p.audio.duration)) { p.dur = p.audio.duration; draw(p); } });
+    p.audio.addEventListener('ended', () => { p.playing = false; p.t = 0; draw(p); });
+    // butonun durumu her zaman sesin gerçek durumunu izler
+    p.audio.addEventListener('play', () => { p.playing = true; draw(p); });
+    p.audio.addEventListener('pause', () => { p.playing = false; draw(p); });
+    // Apple önizleme adresi zamanla değişirse parça numarasından yenisini al (JSONP)
+    if (el.dataset.apple) p.audio.addEventListener('error', () => {
+      if (p.retried) return; p.retried = true;
+      const cb = 'itunes_' + pi; window[cb] = d => { const r = (d.results || [])[0]; if (r && r.previewUrl) { p.audio.src = r.previewUrl; if (p.playing) p.audio.play().catch(() => {}); } };
+      const sc = document.createElement('script'); sc.src = `https://itunes.apple.com/lookup?id=${el.dataset.apple}&callback=${cb}`; document.head.appendChild(sc);
+    });
   }
   const frame = $('.sc-frame', el);
   if (frame) {
@@ -804,10 +957,14 @@ const players = $$('.player').map((el, pi) => {
     const hook = () => {
       if (!window.SC || !SC.Widget) return;   // SoundCloud yüklenemezse sahte sayaç çalışır
       const w = SC.Widget(frame); p.sc = w;
-      w.bind(SC.Widget.Events.READY, () => { p.ready = true; w.getDuration(d => { if (d) { p.dur = d / 1000; draw(p); } }); });
+      w.bind(SC.Widget.Events.READY, () => {
+        p.ready = true; w.getDuration(d => { if (d) { p.dur = d / 1000; draw(p); } });
+        if (p.want) { p.want = false; w.play(); }   // hazır olmadan basıldıysa şimdi çal
+      });
+      w.bind(SC.Widget.Events.PLAY, () => { p.playing = true; draw(p); });
       w.bind(SC.Widget.Events.PLAY_PROGRESS, e => { p.t = e.currentPosition / 1000; draw(p); });
       w.bind(SC.Widget.Events.FINISH, () => { p.playing = false; p.t = 0; draw(p); });
-      w.bind(SC.Widget.Events.PAUSE, () => { if (p.playing) { p.playing = false; draw(p); } });
+      w.bind(SC.Widget.Events.PAUSE, () => { p.playing = false; draw(p); });
     };
     if (window.SC) hook(); else {
       let s = $('#sc-api');
@@ -821,10 +978,19 @@ const players = $$('.player').map((el, pi) => {
     const b = document.createElement('i'); b.style.height = h.toFixed(0) + '%'; wave.appendChild(b); return b;
   });
   $('.play', el).addEventListener('click', () => {
-    players.forEach(o => { if (o !== p && o.playing) { o.playing = false; o.audio && o.audio.pause(); o.sc && o.sc.pause(); draw(o); } });
-    p.playing = !p.playing;
-    if (p.audio) p.playing ? p.audio.play() : p.audio.pause();
-    if (p.sc && p.ready) p.playing ? p.sc.play() : p.sc.pause();
+    stopMini();
+    players.forEach(o => { if (o !== p && (o.playing || o.want)) { o.playing = false; o.want = false; o.audio && o.audio.pause(); o.sc && o.ready && o.sc.pause(); draw(o); } });
+    if (p.audio) {   // ses dosyası: gerçek durumuna göre çal / durdur
+      if (p.audio.paused) { p.playing = true; p.audio.play().catch(() => { p.playing = false; draw(p); }); }
+      else p.audio.pause();
+    } else if (p.sc && p.ready) {   // SoundCloud: kendi durumuna sor, ona göre çal / durdur
+      p.sc.isPaused(paused => { if (paused) p.sc.play(); else p.sc.pause(); });
+      p.playing = !p.playing;
+    } else if (p.sc) {   // SoundCloud henüz hazır değil: isteği hatırla
+      p.want = !p.want; p.playing = p.want;
+    } else {
+      p.playing = !p.playing;   // ses bağlı değil: sayaç
+    }
     p.last = performance.now(); draw(p);
   });
   wave.addEventListener('click', e => {
