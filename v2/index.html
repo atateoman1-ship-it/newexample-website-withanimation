@@ -179,7 +179,7 @@
     .item:first-child{margin-top:0}
     .quote,.player{width:auto;margin:48px 0;z-index:5}
     .ph-item:hover{scale:1}
-    .field .player{position:relative !important;left:auto !important;top:auto !important;width:auto !important}
+    .field .player,.field .yt-wrap{position:relative !important;left:auto !important;top:auto !important;width:auto !important}
     .ch-end,footer{grid-template-columns:1fr;gap:34px}
     .prow{grid-template-columns:1fr;gap:6px 14px}
     .plist.has-lead .prow{grid-template-columns:36px 1fr}
@@ -195,6 +195,7 @@
   /* ---------- v2: bilgi mimarisi eklemeleri ---------- */
   .hero .player{max-width:420px;margin:3.4vw auto 0}
   .yt-wrap{margin-top:3vw;max-width:560px}
+  .field .yt-wrap{margin-top:0;max-width:none;z-index:3}
   .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#1d1b18;padding:0}
   .yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
   .yt img{transition:transform .8s var(--ease),opacity .4s}
@@ -447,8 +448,8 @@ const CHAPTERS = [
         preview: { src: '' } }   // ses dosyası hazır olunca src'ye yolunu yaz, örn. 'media/session-recording.mp3'
     ],
     // Apple Music'in 30 sn'lik ön dinlemesi; apple: parça numarası (önizleme adresi değişirse oradan yenilenir)
-    // YouTube videosu (oynatıcının üstünde); id: youtu.be/ sonrasındaki kod
-    video: { id: '2KARbSLAvFE', title: 'Murmur – Loop Study I', sub: 'Handpan · Video' },
+    // YouTube videosu, fotoğrafların ortasındaki boşlukta; id: youtu.be/ sonrasındaki kod
+    video: { id: '2KARbSLAvFE', title: 'Murmur – Loop Study I', sub: 'Handpan · Video', at: { x: 22, y: 104, w: 42 } },
     media: { title: 'Stillness', sub: 'Solo handpan · 30-second preview', dur: 30, apple: 6820490312,
              src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/85/76/b5857632-6cac-68c0-2230-057cdf50577d/mzaf_4176934234427620591.plus.aac.p.m4a',
              link: { href: 'https://music.apple.com/album/stillness/6820489989?i=6820490312', label: 'Full track on Apple Music' } },
@@ -682,8 +683,8 @@ function mobileVars(x, w) {
 }
 
 // YouTube: önce sadece kapak görseli; tıklayınca video açılır (site yavaşlamaz, çerezsiz sürüm)
-function videoHTML(v) {
-  return `<div class="yt-wrap reveal">
+function videoHTML(v, extra = '') {
+  return `<div class="yt-wrap reveal" ${extra}>
     <button class="yt" data-yt="${v.id}" aria-label="Play video: ${v.title}">
       <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
       <span class="yt-play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
@@ -707,7 +708,7 @@ function playerHTML(m, extraStyle = '') {
 }
 
 // tweak: { slotNo: { hide: 1, scale: 1.2, mscale: 1.4, dx: -5, dy: 3 } } (mscale: telefondaki büyütme) · photos'ta null olan kare boş bırakılır; — tek tek kare ayarı (dx: ekran genişliğinin %'si, eksi = sola)
-function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) {
+function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}, video = null) {
   const X = (x, w) => mirror ? 100 - x - w : x;
   const parts = [];
   let bottom = 0;
@@ -739,6 +740,12 @@ function fieldHTML(tpl, mirror, photos, tag, quote, quoteBy, media, tweak = {}) 
     parts.push({ y: p.y, html: playerHTML(media, `style="position:absolute;left:${x}%;top:${p.y}vw;width:${p.w}%" data-item`) });
     playerPlaced = true;
   }
+  // video: fotoğrafların arasında, at: { x, y, w } konumu (x, w: %, y: vw)
+  if (video && video.at) {
+    const a = video.at;
+    parts.push({ y: a.y, html: videoHTML(video, `style="position:absolute;left:${a.x}%;top:${a.y}vw;width:${a.w}%"`) });
+    bottom = Math.max(bottom, a.y + a.w * 9 / 16 + 6);
+  }
   parts.sort((a, b) => a.y - b.y);     // mobilde yukarıdan aşağı doğru sıra
   return { html: `<div class="field" style="--fh:${(bottom + 4).toFixed(1)}vw">${parts.map(p => p.html).join('')}</div>`, playerPlaced };
 }
@@ -767,7 +774,7 @@ function ctaHTML(list) {
 }
 function chapterHTML(c, i, next, prefix = '') {
   const ct = CHAPTER_TEMPLATES[i % CHAPTER_TEMPLATES.length];
-  const f = fieldHTML(ct.t, ct.m, c.photos || [], c.id.slice(0, 3), c.quote, c.quoteBy, c.media, c.tweak);
+  const f = fieldHTML(ct.t, ct.m, c.photos || [], c.id.slice(0, 3), c.quote, c.quoteBy, c.media, c.tweak, c.video);
   return `
   <section class="chapter" id="${c.id}">
     <div class="intro">
@@ -793,7 +800,7 @@ function chapterHTML(c, i, next, prefix = '') {
         <div class="plist${c.projects.some(p => p.preview) ? ' has-lead' : ''}">
           ${c.projects.map((p, k) => rowHTML(p, c.projects.some(q => q.preview), `style="--i:${k}"`)).join('')}
         </div>
-        ${c.video ? videoHTML(c.video) : ''}
+        ${c.video && !c.video.at ? videoHTML(c.video) : ''}
         ${f.playerPlaced ? '' : playerHTML(c.media)}
       </div>
     </div>
@@ -951,7 +958,7 @@ document.addEventListener('click', e => {
   players.forEach(o => { if (o.playing || o.want) { o.playing = false; o.want = false; o.audio && o.audio.pause(); o.sc && o.ready && o.sc.pause(); draw(o); } });
   stopVideo();
   b._facade = b.innerHTML; b.classList.add('on');
-  b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  b.innerHTML = `<iframe src="https://www.youtube.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="YouTube video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 });
 function stopMini() {
   if (!mini.audio || !mini.btn) return;
