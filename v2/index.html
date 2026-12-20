@@ -263,7 +263,7 @@
 </head>
 <body>
 <header class="top" id="top">
-  <a class="brand" href="#home"><span class="logo">at.</span><span class="small">Atakan Teoman</span></a>
+  <a class="brand" href="#home"><span class="small">Atakan Teoman</span></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav">
     <a href="#work">Work</a>
@@ -399,16 +399,18 @@ const HERO = {
 const CHAPTERS = [
   {
     id: 'work', label: 'Work', title: 'Work',
-    tags: 'Film scoring<br>Game music<br>Immersive / XR<br>Sound design',
-    lede: 'Scores and sound design for film, games and immersive media, including adaptive music for games.',
-    quote: 'Film. Games. Immersive media.',
+    tags: 'Film scoring<br>VR / Immersive<br>Game music<br>Concert music',
+    lede: 'Scores and sound design for film, VR and games, concert works and pop arrangements, from writing to recording, mixing and mastering.',
+    quote: 'Film. VR. Games.',
     quoteBy: 'Work',
-    feature: { title: '[Graduation project]', text: '[Game title]. Adaptive score. Graduation project, musicube academy · Alanus University, 2027.', href: '' },
+    feature: { title: 'Four Weeks', text: 'VR film, directed by Kıvılcım Zafer Teoman. Sound design and original score by Atakan Teoman. Shown in the exhibition Out of Focus at the Rautenstrauch-Joest-Museum, Cologne, 2025.', href: '' },
     projects: [   // somut işler; kategori etiket sütununda
-      { t: '[Graduation project]',  y: '2027',   role: 'Composer · Adaptive music', d: '[Game title]. Interactive score in [Wwise / FMOD].' },
-      { t: '[Short film]',          y: '[year]', role: 'Composer',                 d: '[One line about the film and the score.]' },
-      { t: '[Immersive / XR work]', y: '[year]', role: 'Spatial sound design',     d: '[One line about the piece.]' },
-      { t: '[Sound design project]',y: '[year]', role: 'Sound designer',           d: '[One line.]' }
+      { t: 'Four Weeks',           y: '2025', role: 'Sound design · Original score', d: 'VR film. Rautenstrauch-Joest-Museum, Cologne.' },
+      { t: 'Almost Down',          y: '', role: 'Composer · Recording · Mix & master', d: 'A piece for woodwind quartet, from score to final master.', href: 'https://soundcloud.com/atakan-teoman-154880276/almost-down' },
+      { t: 'Short film',           y: '', role: 'Composer', d: 'Original score for a short film by an LMU student.' },
+      { t: '10x10x26',             y: '', role: 'Composer', d: 'Scores for short films by a media student in Sofia.' },
+      { t: 'Game music',           y: '', role: 'Composer · Adaptive music', d: 'Interactive game score built in FMOD.' },
+      { t: 'Pop production',       y: '', role: 'Composer · Arranger · Recording', d: 'Writing, arranging and recording a pop song.' }
     ],
     media: { title: 'Film & game reel', sub: 'Composition · Sound design', dur: 198, src: '' },
     cta: [ { label: 'Project enquiries', path: 'project' } ],
@@ -438,11 +440,11 @@ const CHAPTERS = [
     projects: [
       { t: 'Stillness — EP',  y: '2026', role: 'Original · 6 tracks', d: 'Includes Stillness, Jungle Bliss, At the Edge of the Trees and A Thistle in the Jungle.', href: 'https://music.apple.com/tr/album/stillness-ep/6820489989',
         preview: { apple: 6820490312, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/85/76/b5857632-6cac-68c0-2230-057cdf50577d/mzaf_4176934234427620591.plus.aac.p.m4a' } },
-      { t: 'Murmur',          y: '2026', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/murmur-single/6819639398',
+      { t: 'Murmur',          y: '2026', role: 'Single · Original',   d: 'A four-minute handpan piece, released October 2026. A loop study of it is on YouTube.', href: 'https://music.apple.com/tr/album/murmur-single/6819639398',
         preview: { apple: 6819639407, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/0b/8f/6c0b8f86-85af-3560-3b1c-ae8169d4706d/mzaf_5950463502720850590.plus.aac.p.m4a' } },
-      { t: 'Solar Eclipse',   y: '2026', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/solar-eclipse-single/6805344820',
+      { t: 'Solar Eclipse',   y: '2026', role: 'Single · Original',   d: 'A long-form piece of seven and a half minutes, released August 2026.', href: 'https://music.apple.com/tr/album/solar-eclipse-single/6805344820',
         preview: { apple: 6805344823, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/7f/6a/5f7f6a07-d4bb-723b-8e17-97be87de9272/mzaf_12958506628095784779.plus.aac.p.m4a' } },
-      { t: 'The Hidden',      y: '2023', role: 'Single · Original',   d: '[One line about the piece.]', href: 'https://music.apple.com/tr/album/the-hidden/1717401750',
+      { t: 'The Hidden',      y: '2023', role: 'Single · Original',   d: 'A short piece, released December 2023.', href: 'https://music.apple.com/tr/album/the-hidden/1717401750',
         preview: { apple: 1717401755, src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/68/bc/08/68bc0856-1b9a-f242-889c-a5e21ba8afeb/mzaf_2980223185437237997.plus.aac.p.m4a' } },
       { t: 'Session recording',          y: '',       role: 'Service',              d: 'Handpan and percussion recorded for film, games and albums.', path: 'project',
         preview: { src: '' } }   // ses dosyası hazır olunca src'ye yolunu yaz, örn. 'media/session-recording.mp3'
@@ -482,10 +484,10 @@ const CHAPTERS = [
     quoteBy: 'Album in progress',
     feature: { title: 'Red', text: 'Five songs based on the colour red. Handpan, electronics, singing bowls and piano, with a visual narrative.', href: '?room=red' },
     projects: [
-      { t: 'Red — album',                y: '[2027]', role: 'Composer · Performer', d: 'Five songs and a visual narrative. In progress.', href: '?room=red' },
-      { t: '[Concert / festival]',       y: '[date]', role: 'Solo handpan',         d: '[Venue, city]' },
-      { t: '[Audiovisual performance]',  y: '[date]', role: 'Live with image',      d: '[Venue, city]' },
-      { t: 'Press kit',                  y: '',       role: 'Download',             d: 'Biography, photos and technical rider.', path: 'presskit' }
+      { t: 'Red — album',             d: 'Coming soon.', href: '?room=red' },
+      { t: 'Concert / festival',      d: 'Coming soon.' },
+      { t: 'Audiovisual performance', d: 'Coming soon.' },
+      { t: 'Press kit',               d: 'Coming soon.', path: 'presskit' }
     ],
     media: { title: 'Red — preview', sub: 'Album in progress', dur: 200, src: '' },
     cta: [ { label: 'Booking', path: 'booking' }, { label: 'Press kit', path: 'presskit', ghost: 1 } ],
@@ -507,18 +509,17 @@ const CHAPTERS = [
   },
   {
     id: 'about', label: 'About', title: 'About',
-    tags: 'Classical percussion<br>Drums<br>Jazz · Orchestra<br>Nature · Journal',
-    lede: 'Atakan Teoman is a composer and percussionist. He writes music for film and games and performs on handpan. He trained in classical percussion, plays drums, and has played jazz and in orchestras. He studies Music Composition for Film, Games and Media at musicube academy · Alanus University in Bonn.',
-    quote: 'Classical percussion. Jazz. Orchestra.',
+    tags: 'Composition<br>Classical percussion<br>Jazz drums<br>Bonn',
+    lede: 'Atakan Teoman is a composer, sound designer and percussionist based in Bonn. He studied classical percussion at Istanbul University and jazz drums at Bahçeşehir University, and now studies Music Composition for Film, Games and Media at Alanus University. Alongside his work for film and games, he writes and records original music for handpan.',
+    quote: 'From percussion to the screen.',
     quoteBy: 'Background',
-    feature: { title: 'Background', text: '[Two or three sentences.]', href: '' },
+    feature: { title: 'Background', text: 'Trained as a classical percussionist in Istanbul, he has played with classical orchestras such as the Istanbul Symphony Orchestra and the Istanbul Film Music Orchestra, and has performed in many concerts with ethnic, pop and jazz ensembles. His scores often combine marimba, strings, winds, percussion, world instruments and synths.', href: '' },
     projects: [
-      { t: 'Music Composition for Film, Games and Media', y: '2027',    role: '[Degree] · musicube academy · Alanus University', d: 'Composition, orchestration, game audio and music production.' },
-      { t: 'Classical percussion',                        y: '[years]', role: '[Conservatory]', d: '[One line.]' },
-      { t: 'Jazz',                                        y: '[years]', role: '[Ensemble]',     d: '[One line.]' },
-      { t: 'Orchestra experience',                        y: '[years]', role: '[Orchestra]',    d: '[One line.]' }
+      { t: 'Music Composition for Film, Games and Media', role: 'Bachelor · Alanus University', d: 'Composition, orchestration, game audio and music production.' },
+      { t: 'Jazz drums',                                  role: 'Certificate · Bahçeşehir University', d: '' },
+      { t: 'Composition for Film, Games and Media',       role: 'Certificate · musicube academy', d: '' },
+      { t: 'Classical percussion',                        role: 'Bachelor of Music · Istanbul University', d: '' }
     ],
-    media: { title: 'Early recording', sub: 'Percussion · Archive', dur: 154, src: '' },
     cta: [],
     tweak: { 12: { dy: -34 }, 9: { dy: -10 } },   // silinenlerin boşluğu dengelendi
     photos: [
@@ -801,7 +802,7 @@ function chapterHTML(c, i, next, prefix = '') {
           ${c.projects.map((p, k) => rowHTML(p, c.projects.some(q => q.preview), `style="--i:${k}"`)).join('')}
         </div>
         ${c.video && !c.video.at ? videoHTML(c.video) : ''}
-        ${f.playerPlaced ? '' : playerHTML(c.media)}
+        ${f.playerPlaced || !c.media ? '' : playerHTML(c.media)}
       </div>
     </div>
 
